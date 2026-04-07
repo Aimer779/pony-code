@@ -1,0 +1,38 @@
+{
+	"name": "pony-code",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"scripts": {
+		"format": "biome format --write .",
+		"lint": "biome lint --write .",
+		"check": "biome check --write .",
+		"check:ci": "biome ci .",
+		"start": "tsx src/index.ts",
+		"prepare": "simple-git-hooks"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"packageManager": "pnpm@10.16.1",
+	"devDependencies": {
+		"@biomejs/biome": "^2.4.10",
+		"lint-staged": "^16.4.0",
+		"simple-git-hooks": "^2.13.1",
+		"tsx": "^4.21.0",
+		"typescript": "^6.0.2"
+	},
+	"simple-git-hooks": {
+		"pre-commit": "pnpm lint-staged"
+	},
+	"lint-staged": {
+		"*.{js,ts,jsx,tsx,json,css,md,mjs,cjs}": [
+			"biome check --write --no-errors-on-unmatched"
+		]
+	},
+	"pnpm": {
+		"onlyBuiltDependencies": [
+			"simple-git-hooks"
+		]
+	}
+}
